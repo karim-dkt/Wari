@@ -7,7 +7,8 @@ PWA de gestion du quotidien, conçue pour mobile.
 ### Dépenses
 - Saisie rapide avec brouillon ou enregistrement direct
 - Catégories personnalisables
-- Historique filtrable par date
+- Historique filtrable par date, par trimestre civil ou sur les N derniers jours (période mémorisée)
+- Export PDF des dépenses de la période choisie
 - Totaux par catégorie
 - Une devise par compte, au choix (MAD, XOF, EUR, USD), sans conversion
 

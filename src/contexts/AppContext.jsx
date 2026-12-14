@@ -42,6 +42,8 @@ export function AppProvider({ children }) {
   const [recettes,         setRecettes]         = useState([])
   const [categoriesCustom, setCategoriesCustom] = useState([])
   const [devise,           setDevise]           = useState('MAD')
+  const [periodeJours,     setPeriodeJours]     = useState(null)
+  const [periodeTrimestre, setPeriodeTrimestre] = useState(false)
   const [loading,          setLoading]          = useState(true)
   const [erreur,           setErreur]           = useState('')
 
@@ -84,7 +86,11 @@ export function AppProvider({ children }) {
 
     if (depRes.data)  setDepenses(depRes.data)
     if (catRes.data)  setCategoriesCustom(catRes.data.map(c => c.nom))
-    if (prefRes.data) setDevise(prefRes.data.devise)
+    if (prefRes.data) {
+      setDevise(prefRes.data.devise)
+      setPeriodeJours(prefRes.data.periode_jours ?? null)
+      setPeriodeTrimestre(prefRes.data.periode_trimestre ?? false)
+    }
     if (pretRes.data) setPrets(pretRes.data)
     if (recRes.data)  setRecettes(recRes.data)
     if (paiRes.data)  setPaiementsPret(paiRes.data)
@@ -102,6 +108,8 @@ export function AppProvider({ children }) {
       setRecettes([])
       setCategoriesCustom([])
       setDevise('MAD')
+      setPeriodeJours(null)
+      setPeriodeTrimestre(false)
       setErreur('')
       setLoading(false)
     }
@@ -194,6 +202,23 @@ export function AppProvider({ children }) {
     const { error } = await supabase.from('preferences')
       .upsert({ user_id: user.id, devise: nouvelleDevise })
     if (!error) setDevise(nouvelleDevise)
+    return signaler(error)
+  }
+
+  // Période de suivi : trimestre civil, N derniers jours, ou null = cumul
+  const mettreAJourPeriode = async ({ jours = null, trimestre = false }) => {
+    const precedente = { jours: periodeJours, trimestre: periodeTrimestre }
+    setPeriodeJours(trimestre ? null : jours)
+    setPeriodeTrimestre(trimestre)
+    const { error } = await supabase.from('preferences').upsert({
+      user_id: user.id, devise,
+      periode_jours: trimestre ? null : jours,
+      periode_trimestre: trimestre,
+    })
+    if (error) {
+      setPeriodeJours(precedente.jours)
+      setPeriodeTrimestre(precedente.trimestre)
+    }
     return signaler(error)
   }
 
@@ -345,7 +370,7 @@ export function AppProvider({ children }) {
   return (
     <AppContext.Provider value={{
       depenses, prets, paiementsPret, recettes, categories, categoriesCustom,
-      devise, symboleDevise, DEVISES,
+      devise, symboleDevise, DEVISES, periodeJours, periodeTrimestre, mettreAJourPeriode,
       loading, erreur, effacerErreur: () => setErreur(''),
       chargerDonnees,
       ajouterDepense, validerBrouillon, supprimerDepense,
