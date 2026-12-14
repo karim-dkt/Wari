@@ -30,6 +30,14 @@ CREATE TABLE IF NOT EXISTS public.preferences (
   devise  text NOT NULL DEFAULT 'MAD'
 );
 
+-- Période de suivi des dépenses en jours (NULL = cumul de toutes les dépenses)
+ALTER TABLE public.preferences
+  ADD COLUMN IF NOT EXISTS periode_jours integer CHECK (periode_jours > 0);
+
+-- Suivi par trimestre civil (prime sur periode_jours)
+ALTER TABLE public.preferences
+  ADD COLUMN IF NOT EXISTS periode_trimestre boolean NOT NULL DEFAULT false;
+
 -- ── Index ────────────────────────────────────────────────────
 
 CREATE INDEX IF NOT EXISTS depenses_user_id_idx   ON public.depenses(user_id);

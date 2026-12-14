@@ -995,3 +995,43 @@ select option { background: var(--terre2); color: var(--ivoire); }
   text-align: right;
   flex-shrink: 0;
 }
+
+/* ── Période (dépenses) ──────────────────── */
+.periode-choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.periode-btn {
+  min-height: 2.75rem;
+  padding: 0.375rem 0.875rem;
+  background: none;
+  border: 1px solid var(--filet);
+  color: var(--ivoire);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.periode-btn:hover  { border-color: var(--accent); }
+.periode-btn.active { background: var(--teinte); border-color: var(--teinte); color: var(--sur-teinte); }
+
+.btn-ghost:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.trimestre-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--filet);
+}
+
+.trimestre-nav .btn-icon       { font-size: 1.5rem; color: var(--ivoire); }
+.trimestre-nav .btn-icon:hover { color: var(--accent); }
+
+.trimestre-libelle {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
